@@ -1,6 +1,6 @@
 Name:           babeltrace
 Version:        1.5.8
-Release:        8%{?dist}
+Release:        10%{?dist}
 Summary:        Trace Viewer and Converter, mainly for the Common Trace Format
 License:        MIT and GPLv2
 URL:            https://www.efficios.com/babeltrace
@@ -9,6 +9,7 @@ Source1:        https://www.efficios.com/files/%{name}/%{name}-%{version}.tar.bz
 # gpg2 --export --export-options export-minimal 7F49314A26E0DE78427680E05F1B2A0789F12B11 > gpgkey-7F49314A26E0DE78427680E05F1B2A0789F12B11.gpg
 Source2:        gpgkey-7F49314A26E0DE78427680E05F1B2A0789F12B11.gpg
 Patch0:         python39.patch
+Patch1:         babeltrace-getaddrinfo.patch
 
 BuildRequires:  bison >= 2.4
 BuildRequires:  flex >= 2.5.35
@@ -116,6 +117,14 @@ rm -f %{buildroot}/%{_pkgdocdir}/std-ext-lib.txt
 
 
 %changelog
+* Wed Mar 16 2022 Bruno Larsen <blarsen@redhat.com> - 1.5.8-10
+- Use getaddrinfo instead of gethostbyname.
+  (Keith Seitz)
+
+* Tue Mar 15 2022 Bruno Larsen <blarsen@redhat.com> - 1.6.8-9
+- Bumped NVR to release subpackage
+  Related: rhbz#2058409
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.5.8-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
